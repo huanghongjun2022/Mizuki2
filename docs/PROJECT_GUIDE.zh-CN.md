@@ -381,6 +381,24 @@ import Notice from "../../components/Notice.astro";
 
 Mizuki 是静态站点，编辑器不会直接写回服务器文件。GitHub 提交后，需要等待部署平台重新构建，线上页面才会更新。
 
+### 7.1 单用户管理后台
+
+部署到 Cloudflare Pages 后，可以使用 `/admin/editor/` 作为个人管理后台。后台使用管理员账号登录，通过 Pages Functions 调用 GitHub Contents API，把文章保存为 Git 提交。
+
+在 Cloudflare Pages 的环境变量中配置：
+
+~~~env
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=设置一个强密码
+ADMIN_SESSION_SECRET=一段足够长的随机字符串
+GITHUB_TOKEN=GitHub fine-grained token
+GITHUB_REPOSITORY=huanghongjun2022/Mizuki2
+GITHUB_BRANCH=main
+GITHUB_CONTENT_PATH=src/content/posts
+~~~
+
+Token 需要对目标仓库拥有 Contents 的读写权限。登录页面只允许这一组管理员凭据进入，文章保存会直接提交到 GitHub，Cloudflare Pages 随后根据仓库更新重新部署。密码、Session Secret 和 Token 只填写在 Cloudflare 环境变量中，不要写入 `.env` 并提交到仓库。
+
 ## 8. 内容分离模式
 
 默认模式把内容保存在代码仓库：

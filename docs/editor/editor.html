@@ -94,7 +94,9 @@
     <button id="btnFrontMatter" class="tool-btn accent" title="Front Matter">FM</button>
     <button id="btnImport" class="tool-btn" data-i18n-title="importFile" title="导入">📥</button>
     <button id="btnExport" class="tool-btn" data-i18n-title="exportFile" title="导出">📤</button>
+    <button id="btnSave" class="tool-btn accent hidden" data-i18n-title="savePost" title="保存文章">💾</button>
     <button id="btnGithub" class="tool-btn accent hidden" data-i18n-title="githubEdit" title="在 GitHub 中提交">↗</button>
+    <button id="btnLogout" class="tool-btn hidden" data-i18n-title="logout" title="退出登录">↪</button>
     <button id="btnLang" class="tool-btn lang-btn" title="语言/Language">🌐</button>
   </div>
 </header>
@@ -193,6 +195,22 @@
       <input id="postSearch" class="post-search" data-i18n-placeholder="searchPosts" placeholder="搜索文章..." type="search">
       <div id="postList" class="post-list" aria-live="polite"></div>
     </div>
+  </div>
+</div>
+
+<!-- Admin login -->
+<div id="loginModal" class="modal hidden">
+  <div class="modal-overlay"></div>
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h3 data-i18n="adminLogin">管理员登录</h3>
+    </div>
+    <form id="loginForm" class="modal-body login-form">
+      <label><span data-i18n="username">用户名</span><input id="loginUsername" autocomplete="username" required></label>
+      <label><span data-i18n="password">密码</span><input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <div id="loginError" class="login-error" role="alert"></div>
+      <button class="btn-primary" type="submit" data-i18n="login">登录</button>
+    </form>
   </div>
 </div>
 

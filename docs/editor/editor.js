@@ -17,7 +17,7 @@ const I18N = {
     cmdCode: '行内代码', cmdCodeblock: '代码块', cmdLink: '链接', cmdImage: '图片',
     cmdTable: '表格', cmdHr: '分割线',
     viewEdit: '编辑', viewSplit: '分屏', viewPreview: '预览',
-    importFile: '导入', exportFile: '导出', openPost: '打开文章', newPost: '新建文章', searchPosts: '搜索文章...', noPosts: '没有找到文章', postNotFound: '文章不存在或不可编辑', postLoadError: '文章列表加载失败', draftRestored: '已恢复草稿', draftSaved: '草稿已保存', newArticleTitle: '新文章', newArticleReady: '已创建新文章', githubEdit: '在 GitHub 中提交',
+    importFile: '导入', exportFile: '导出', openPost: '打开文章', newPost: '新建文章', searchPosts: '搜索文章...', noPosts: '没有找到文章', postNotFound: '文章不存在或不可编辑', postLoadError: '文章列表加载失败', draftRestored: '已恢复草稿', draftSaved: '草稿已保存', newArticleTitle: '新文章', newArticleReady: '已创建新文章', githubEdit: '在 GitHub 中提交', savePost: '保存文章', logout: '退出登录', adminLogin: '管理员登录', username: '用户名', password: '密码', login: '登录',
     fmConfig: 'Front Matter 配置',
     fmTitle: '标题', fmTitlePh: '文章标题',
     fmPublished: '发布日期', fmUpdated: '更新日期',
@@ -63,7 +63,7 @@ const I18N = {
     cmdCode: '行內程式碼', cmdCodeblock: '程式碼區塊', cmdLink: '連結', cmdImage: '圖片',
     cmdTable: '表格', cmdHr: '分隔線',
     viewEdit: '編輯', viewSplit: '分屏', viewPreview: '預覽',
-    importFile: '匯入', exportFile: '匯出', openPost: '開啟文章', newPost: '新建文章', searchPosts: '搜尋文章...', noPosts: '找不到文章', postNotFound: '文章不存在或無法編輯', postLoadError: '文章清單載入失敗', draftRestored: '已恢復草稿', draftSaved: '草稿已儲存', newArticleTitle: '新文章', newArticleReady: '已建立新文章', githubEdit: '在 GitHub 中提交',
+    importFile: '匯入', exportFile: '匯出', openPost: '開啟文章', newPost: '新建文章', searchPosts: '搜尋文章...', noPosts: '找不到文章', postNotFound: '文章不存在或無法編輯', postLoadError: '文章清單載入失敗', draftRestored: '已恢復草稿', draftSaved: '草稿已儲存', newArticleTitle: '新文章', newArticleReady: '已建立新文章', githubEdit: '在 GitHub 中提交', savePost: '儲存文章', logout: '登出', adminLogin: '管理員登入', username: '使用者名稱', password: '密碼', login: '登入',
     fmConfig: 'Front Matter 設定',
     fmTitle: '標題', fmTitlePh: '文章標題',
     fmPublished: '發佈日期', fmUpdated: '更新日期',
@@ -108,7 +108,7 @@ const I18N = {
     cmdCode: 'Inline Code', cmdCodeblock: 'Code Block', cmdLink: 'Link', cmdImage: 'Image',
     cmdTable: 'Table', cmdHr: 'Horizontal Rule',
     viewEdit: 'Edit', viewSplit: 'Split', viewPreview: 'Preview',
-    importFile: 'Import', exportFile: 'Export', openPost: 'Open post', newPost: 'New post', searchPosts: 'Search posts...', noPosts: 'No posts found', postNotFound: 'Post not found or unavailable', postLoadError: 'Unable to load posts', draftRestored: 'Draft restored', draftSaved: 'Draft saved', newArticleTitle: 'New article', newArticleReady: 'New article created', githubEdit: 'Submit on GitHub',
+    importFile: 'Import', exportFile: 'Export', openPost: 'Open post', newPost: 'New post', searchPosts: 'Search posts...', noPosts: 'No posts found', postNotFound: 'Post not found or unavailable', postLoadError: 'Unable to load posts', draftRestored: 'Draft restored', draftSaved: 'Draft saved', newArticleTitle: 'New article', newArticleReady: 'New article created', githubEdit: 'Submit on GitHub', savePost: 'Save post', logout: 'Log out', adminLogin: 'Admin login', username: 'Username', password: 'Password', login: 'Log in',
     fmConfig: 'Front Matter Settings',
     fmTitle: 'Title', fmTitlePh: 'Article title',
     fmPublished: 'Published', fmUpdated: 'Updated',
@@ -153,7 +153,7 @@ const I18N = {
     cmdCode: 'インラインコード', cmdCodeblock: 'コードブロック', cmdLink: 'リンク', cmdImage: '画像',
     cmdTable: '表', cmdHr: '区切り線',
     viewEdit: '編集', viewSplit: '分割', viewPreview: 'プレビュー',
-    importFile: 'インポート', exportFile: 'エクスポート', openPost: '記事を開く', newPost: '新規記事', searchPosts: '記事を検索...', noPosts: '記事が見つかりません', postNotFound: '記事が見つからないか編集できません', postLoadError: '記事一覧を読み込めません', draftRestored: '下書きを復元しました', draftSaved: '下書きを保存しました', newArticleTitle: '新しい記事', newArticleReady: '新しい記事を作成しました', githubEdit: 'GitHubで送信',
+    importFile: 'インポート', exportFile: 'エクスポート', openPost: '記事を開く', newPost: '新規記事', searchPosts: '記事を検索...', noPosts: '記事が見つかりません', postNotFound: '記事が見つからないか編集できません', postLoadError: '記事一覧を読み込めません', draftRestored: '下書きを復元しました', draftSaved: '下書きを保存しました', newArticleTitle: '新しい記事', newArticleReady: '新しい記事を作成しました', githubEdit: 'GitHubで送信', savePost: '記事を保存', logout: 'ログアウト', adminLogin: '管理者ログイン', username: 'ユーザー名', password: 'パスワード', login: 'ログイン',
     fmConfig: 'Front Matter 設定',
     fmTitle: 'タイトル', fmTitlePh: '記事タイトル',
     fmPublished: '公開日', fmUpdated: '更新日',
@@ -444,11 +444,22 @@ const postModal = $('#postModal');
 const postList = $('#postList');
 const postSearch = $('#postSearch');
 const githubButton = $('#btnGithub');
+const saveButton = $('#btnSave');
+const logoutButton = $('#btnLogout');
+const loginModal = $('#loginModal');
+const loginForm = $('#loginForm');
+const loginError = $('#loginError');
+const loginUsername = $('#loginUsername');
+const loginPassword = $('#loginPassword');
 
 let activePostId = null;
 let activePostTitle = '';
 let activeGithubEditUrl = '';
+let activeSourcePath = '';
+let activeSourceSha = '';
 let publishedPosts = [];
+const adminMode = new URLSearchParams(window.location.search).get('admin') === '1';
+let adminAuthenticated = false;
 
 function setStatus(message) {
   editorStatus.textContent = message;
@@ -466,14 +477,39 @@ function saveDraft() {
   }
 }
 
-function replaceEditorContent(content, { postId = null, title = '', githubEditUrl = '', status = '' } = {}) {
+function replaceEditorContent(content, { postId = null, title = '', githubEditUrl = '', sourcePath = '', sourceSha = '', status = '' } = {}) {
   activePostId = postId;
   activePostTitle = title;
   activeGithubEditUrl = githubEditUrl;
+  activeSourcePath = sourcePath;
+  activeSourceSha = sourceSha;
   githubButton.classList.toggle('hidden', !activeGithubEditUrl);
   editor.value = content || '';
   updatePreview();
   if (status) {setStatus(status);}
+}
+
+function setAdminState(authenticated) {
+  adminAuthenticated = authenticated;
+  saveButton.classList.toggle('hidden', !adminMode || !authenticated);
+  logoutButton.classList.toggle('hidden', !adminMode || !authenticated);
+  if (adminMode) {
+    editor.disabled = !authenticated;
+    $('#btnPosts').disabled = !authenticated;
+    $('#btnNew').disabled = !authenticated;
+    if (!authenticated) {
+      loginModal.classList.remove('hidden');
+    } else {
+      loginModal.classList.add('hidden');
+    }
+  }
+}
+
+async function adminFetch(path, options = {}) {
+  const response = await fetch(path, { ...options, credentials: 'same-origin' });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
 }
 
 // ========== Theme Color ==========
@@ -603,7 +639,7 @@ $('#toggleModules').onclick = () => modulePanel.classList.toggle('collapsed');
 function renderPostList(filter = '') {
   const query = filter.trim().toLowerCase();
   const posts = publishedPosts.filter(post => {
-    return !query || `${post.title} ${post.id}`.toLowerCase().includes(query);
+    return !query || `${post.title} ${post.id || post.path || ''}`.toLowerCase().includes(query);
   });
 
   postList.innerHTML = '';
@@ -621,7 +657,7 @@ function renderPostList(filter = '') {
     button.className = 'post-item';
     button.innerHTML = `<span class="post-item-title"></span><span class="post-item-meta"></span>`;
     button.querySelector('.post-item-title').textContent = post.title;
-    button.querySelector('.post-item-meta').textContent = `${post.id} · ${post.published.slice(0, 10)}`;
+    button.querySelector('.post-item-meta').textContent = `${post.path || post.id || ''} · ${(post.published || '').slice(0, 10)}`;
     button.onclick = () => loadPost(post);
     postList.appendChild(button);
   });
@@ -655,20 +691,53 @@ async function loadPublishedPosts() {
   }
 }
 
-function loadPost(post) {
-  const savedDraft = localStorage.getItem(draftStorageKey(post.id));
-  replaceEditorContent(savedDraft || post.content, {
-    postId: post.id,
-    title: post.title,
-    githubEditUrl: post.githubEditUrl,
-    status: savedDraft ? `${t('draftRestored')}: ${post.title}` : post.title,
-  });
-  toggleModal('postModal', false);
+async function loadAdminPosts() {
+  try {
+    const data = await adminFetch('/api/admin/posts');
+    publishedPosts = data.posts || [];
+    const requestedPath = new URLSearchParams(window.location.search).get('path');
+    const requestedPost = requestedPath && publishedPosts.find(post => post.path === requestedPath);
+    if (requestedPost) {
+      await loadPost(requestedPost);
+    } else if (!publishedPosts.length) {
+      newArticle(false);
+    }
+  } catch (error) {
+    setStatus(error.message || t('postLoadError'));
+  }
+}
+
+async function loadPost(post) {
+  try {
+    let content = post.content;
+    let sourceSha = '';
+    const sourcePath = post.path || '';
+    if (adminMode) {
+      const data = await adminFetch(`/api/admin/post?path=${encodeURIComponent(sourcePath)}`);
+      content = data.content;
+      sourceSha = data.sha;
+    }
+    const postKey = post.id || sourcePath;
+    const savedDraft = localStorage.getItem(draftStorageKey(postKey));
+    replaceEditorContent(savedDraft || content, {
+      postId: postKey,
+      title: post.title,
+      githubEditUrl: post.githubEditUrl,
+      sourcePath,
+      sourceSha,
+      status: savedDraft ? `${t('draftRestored')}: ${post.title}` : post.title,
+    });
+    toggleModal('postModal', false);
+  } catch (error) {
+    setStatus(error.message || t('postLoadError'));
+  }
 }
 
 function newArticle(showStatus = true) {
   const today = new Date().toISOString().split('T')[0];
   replaceEditorContent(`---\ntitle: "${t('newArticleTitle')}"\npublished: ${today}\ndescription: ""\ntags: []\ncategory: ""\ndraft: false\n---\n\n`, {
+    sourcePath: '',
+    sourceSha: '',
     status: showStatus ? t('newArticleReady') : '',
   });
 }
@@ -678,9 +747,66 @@ $('#btnNew').onclick = () => newArticle(true);
 githubButton.onclick = () => {
   if (activeGithubEditUrl) {window.open(activeGithubEditUrl, '_blank', 'noopener,noreferrer');}
 };
+saveButton.onclick = saveAdminPost;
+logoutButton.onclick = async () => {
+  await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+  setAdminState(false);
+  setStatus(t('logout'));
+};
 $('#postClose').onclick = () => toggleModal('postModal', false);
 $('#postModal .modal-overlay').onclick = () => toggleModal('postModal', false);
 postSearch.oninput = e => renderPostList(e.target.value);
+
+loginForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  loginError.textContent = '';
+  try {
+    await adminFetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: loginUsername.value, password: loginPassword.value }),
+    });
+    loginPassword.value = '';
+    setAdminState(true);
+    await loadAdminPosts();
+  } catch (error) {
+    loginError.textContent = error.message || t('postLoadError');
+  }
+});
+
+loginModal.querySelector('.modal-overlay').onclick = () => {
+  if (adminAuthenticated) toggleModal('loginModal', false);
+};
+
+async function saveAdminPost() {
+  if (!adminMode || !adminAuthenticated) return;
+  let sourcePath = activeSourcePath;
+  if (!sourcePath) {
+    sourcePath = window.prompt('请输入文章文件路径，例如 src/content/posts/my-post.md', 'src/content/posts/new-post.md') || '';
+  }
+  if (!sourcePath) return;
+
+  try {
+    const data = await adminFetch(`/api/admin/post?path=${encodeURIComponent(sourcePath)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: sourcePath,
+        content: editor.value,
+        sha: activeSourceSha || undefined,
+        message: activePostTitle ? `Update ${activePostTitle}` : 'Create post from Mizuki admin',
+      }),
+    });
+    activeSourcePath = data.path;
+    activeSourceSha = data.sha;
+    activePostId = data.path;
+    localStorage.removeItem(draftStorageKey(data.path));
+    setStatus(t('savePost') + ': ' + data.path);
+    await loadAdminPosts();
+  } catch (error) {
+    setStatus(error.message || t('postLoadError'));
+  }
+}
 
 // ========== Editor Core ==========
 function insertAtCursor(text) {
@@ -952,7 +1078,20 @@ if (savedContent) {
 }
 
 $('#fm-published').value = new Date().toISOString().split('T')[0];
-loadPublishedPosts();
+if (adminMode) {
+  setAdminState(false);
+  adminFetch('/api/admin/session')
+    .then(data => {
+      if (data.authenticated) {
+        setAdminState(true);
+        return loadAdminPosts();
+      }
+      setAdminState(false);
+    })
+    .catch(error => setStatus(error.message || t('postLoadError')));
+} else {
+  loadPublishedPosts();
+}
 
 // Save on page unload as safety net
 window.addEventListener('beforeunload', () => {
