@@ -132,6 +132,12 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Home,
 		// 预设链接：归档
 		LinkPreset.Archive,
+		// 在线 Markdown 编辑器
+		{
+			name: "Editor",
+			url: "/editor/",
+			icon: "material-symbols:edit-note",
+		},
 
 		// 自定义一级下拉菜单示例：外部链接集合
 		{

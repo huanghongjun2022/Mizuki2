@@ -1,0 +1,18 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	postId: string;
+}
+
+const { postId } = Astro.props;
+---
+
+<a
+	href={`/editor/?post=${encodeURIComponent(postId)}`}
+	class="inline-flex items-center gap-1.5 rounded-lg border border-(--line-divider) px-3 py-1.5 text-sm text-black/60 transition hover:border-(--primary) hover:text-(--primary) dark:text-white/60"
+	aria-label="在线编辑这篇文章"
+>
+	<Icon name="material-symbols:edit-note" class="text-base" />
+	<span>在线编辑</span>
+</a>

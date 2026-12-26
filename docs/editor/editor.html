@@ -83,6 +83,9 @@
     </div>
   </div>
   <div class="toolbar-right">
+    <span id="editorStatus" class="editor-status" role="status" aria-live="polite"></span>
+    <button id="btnPosts" class="tool-btn" data-i18n-title="openPost" title="打开文章">📚</button>
+    <button id="btnNew" class="tool-btn" data-i18n-title="newPost" title="新建文章">＋</button>
     <div class="view-switch">
       <button class="view-btn active" data-view="edit" data-i18n="viewEdit" data-i18n-title="viewEdit" title="编辑">编辑</button>
       <button class="view-btn" data-view="split" data-i18n="viewSplit" data-i18n-title="viewSplit" title="分屏">分屏</button>
@@ -91,6 +94,7 @@
     <button id="btnFrontMatter" class="tool-btn accent" title="Front Matter">FM</button>
     <button id="btnImport" class="tool-btn" data-i18n-title="importFile" title="导入">📥</button>
     <button id="btnExport" class="tool-btn" data-i18n-title="exportFile" title="导出">📤</button>
+    <button id="btnGithub" class="tool-btn accent hidden" data-i18n-title="githubEdit" title="在 GitHub 中提交">↗</button>
     <button id="btnLang" class="tool-btn lang-btn" title="语言/Language">🌐</button>
   </div>
 </header>
@@ -173,6 +177,21 @@
       <button class="export-btn" data-format="md">📝 Markdown (.md)</button>
       <button class="export-btn" data-format="html">🌐 HTML (.html)</button>
       <button class="export-btn" data-format="txt" data-i18n="exportTxt">📄 纯文本 (.txt)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Published post picker -->
+<div id="postModal" class="modal hidden">
+  <div class="modal-overlay"></div>
+  <div class="modal-content modal-posts">
+    <div class="modal-header">
+      <h3 data-i18n="openPost">打开文章</h3>
+      <button id="postClose" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input id="postSearch" class="post-search" data-i18n-placeholder="searchPosts" placeholder="搜索文章..." type="search">
+      <div id="postList" class="post-list" aria-live="polite"></div>
     </div>
   </div>
 </div>

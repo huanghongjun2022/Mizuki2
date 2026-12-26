@@ -1,0 +1,37 @@
+---
+const editorDocument = "/editor/editor.html";
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex" />
+		<title>Mizuki Editor</title>
+	</head>
+	<body>
+		<iframe
+			src={editorDocument}
+			title="Mizuki Markdown Editor"
+			loading="eager"
+		></iframe>
+	</body>
+</html>
+
+<style>
+	:global(html),
+	:global(body) {
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		overflow: hidden;
+	}
+
+	iframe {
+		display: block;
+		width: 100%;
+		height: 100vh;
+		border: 0;
+	}
+</style>

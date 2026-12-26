@@ -17,7 +17,7 @@ const I18N = {
     cmdCode: '行内代码', cmdCodeblock: '代码块', cmdLink: '链接', cmdImage: '图片',
     cmdTable: '表格', cmdHr: '分割线',
     viewEdit: '编辑', viewSplit: '分屏', viewPreview: '预览',
-    importFile: '导入', exportFile: '导出',
+    importFile: '导入', exportFile: '导出', openPost: '打开文章', newPost: '新建文章', searchPosts: '搜索文章...', noPosts: '没有找到文章', postNotFound: '文章不存在或不可编辑', postLoadError: '文章列表加载失败', draftRestored: '已恢复草稿', draftSaved: '草稿已保存', newArticleTitle: '新文章', newArticleReady: '已创建新文章', githubEdit: '在 GitHub 中提交',
     fmConfig: 'Front Matter 配置',
     fmTitle: '标题', fmTitlePh: '文章标题',
     fmPublished: '发布日期', fmUpdated: '更新日期',
@@ -63,7 +63,7 @@ const I18N = {
     cmdCode: '行內程式碼', cmdCodeblock: '程式碼區塊', cmdLink: '連結', cmdImage: '圖片',
     cmdTable: '表格', cmdHr: '分隔線',
     viewEdit: '編輯', viewSplit: '分屏', viewPreview: '預覽',
-    importFile: '匯入', exportFile: '匯出',
+    importFile: '匯入', exportFile: '匯出', openPost: '開啟文章', newPost: '新建文章', searchPosts: '搜尋文章...', noPosts: '找不到文章', postNotFound: '文章不存在或無法編輯', postLoadError: '文章清單載入失敗', draftRestored: '已恢復草稿', draftSaved: '草稿已儲存', newArticleTitle: '新文章', newArticleReady: '已建立新文章', githubEdit: '在 GitHub 中提交',
     fmConfig: 'Front Matter 設定',
     fmTitle: '標題', fmTitlePh: '文章標題',
     fmPublished: '發佈日期', fmUpdated: '更新日期',
@@ -108,7 +108,7 @@ const I18N = {
     cmdCode: 'Inline Code', cmdCodeblock: 'Code Block', cmdLink: 'Link', cmdImage: 'Image',
     cmdTable: 'Table', cmdHr: 'Horizontal Rule',
     viewEdit: 'Edit', viewSplit: 'Split', viewPreview: 'Preview',
-    importFile: 'Import', exportFile: 'Export',
+    importFile: 'Import', exportFile: 'Export', openPost: 'Open post', newPost: 'New post', searchPosts: 'Search posts...', noPosts: 'No posts found', postNotFound: 'Post not found or unavailable', postLoadError: 'Unable to load posts', draftRestored: 'Draft restored', draftSaved: 'Draft saved', newArticleTitle: 'New article', newArticleReady: 'New article created', githubEdit: 'Submit on GitHub',
     fmConfig: 'Front Matter Settings',
     fmTitle: 'Title', fmTitlePh: 'Article title',
     fmPublished: 'Published', fmUpdated: 'Updated',
@@ -153,7 +153,7 @@ const I18N = {
     cmdCode: 'インラインコード', cmdCodeblock: 'コードブロック', cmdLink: 'リンク', cmdImage: '画像',
     cmdTable: '表', cmdHr: '区切り線',
     viewEdit: '編集', viewSplit: '分割', viewPreview: 'プレビュー',
-    importFile: 'インポート', exportFile: 'エクスポート',
+    importFile: 'インポート', exportFile: 'エクスポート', openPost: '記事を開く', newPost: '新規記事', searchPosts: '記事を検索...', noPosts: '記事が見つかりません', postNotFound: '記事が見つからないか編集できません', postLoadError: '記事一覧を読み込めません', draftRestored: '下書きを復元しました', draftSaved: '下書きを保存しました', newArticleTitle: '新しい記事', newArticleReady: '新しい記事を作成しました', githubEdit: 'GitHubで送信',
     fmConfig: 'Front Matter 設定',
     fmTitle: 'タイトル', fmTitlePh: '記事タイトル',
     fmPublished: '公開日', fmUpdated: '更新日',
@@ -439,6 +439,42 @@ const moduleList = $('#moduleList');
 const modulePanel = $('#modulePanel');
 const editorSection = $('#editorSection');
 const previewSection = $('#previewSection');
+const editorStatus = $('#editorStatus');
+const postModal = $('#postModal');
+const postList = $('#postList');
+const postSearch = $('#postSearch');
+const githubButton = $('#btnGithub');
+
+let activePostId = null;
+let activePostTitle = '';
+let activeGithubEditUrl = '';
+let publishedPosts = [];
+
+function setStatus(message) {
+  editorStatus.textContent = message;
+}
+
+function draftStorageKey(postId = activePostId) {
+  return postId ? `mizuki-editor-draft:${postId}` : 'mizuki-editor-content';
+}
+
+function saveDraft() {
+  if (editor.value.trim()) {
+    localStorage.setItem(draftStorageKey(), editor.value);
+  } else {
+    localStorage.removeItem(draftStorageKey());
+  }
+}
+
+function replaceEditorContent(content, { postId = null, title = '', githubEditUrl = '', status = '' } = {}) {
+  activePostId = postId;
+  activePostTitle = title;
+  activeGithubEditUrl = githubEditUrl;
+  githubButton.classList.toggle('hidden', !activeGithubEditUrl);
+  editor.value = content || '';
+  updatePreview();
+  if (status) {setStatus(status);}
+}
 
 // ========== Theme Color ==========
 function setHue(h) {
@@ -563,6 +599,89 @@ renderModules();
 // Toggle panel
 $('#toggleModules').onclick = () => modulePanel.classList.toggle('collapsed');
 
+// ========== Published post picker ==========
+function renderPostList(filter = '') {
+  const query = filter.trim().toLowerCase();
+  const posts = publishedPosts.filter(post => {
+    return !query || `${post.title} ${post.id}`.toLowerCase().includes(query);
+  });
+
+  postList.innerHTML = '';
+  if (!posts.length) {
+    const empty = document.createElement('div');
+    empty.className = 'post-empty';
+    empty.textContent = t('noPosts');
+    postList.appendChild(empty);
+    return;
+  }
+
+  posts.forEach(post => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'post-item';
+    button.innerHTML = `<span class="post-item-title"></span><span class="post-item-meta"></span>`;
+    button.querySelector('.post-item-title').textContent = post.title;
+    button.querySelector('.post-item-meta').textContent = `${post.id} · ${post.published.slice(0, 10)}`;
+    button.onclick = () => loadPost(post);
+    postList.appendChild(button);
+  });
+}
+
+function openPostPicker() {
+  renderPostList(postSearch.value);
+  toggleModal('postModal', true);
+  postSearch.focus();
+}
+
+async function loadPublishedPosts() {
+  try {
+    const response = await fetch('/api/editor-posts.json');
+    if (!response.ok) {throw new Error(`HTTP ${response.status}`);}
+    publishedPosts = await response.json();
+    const requestedPostId = new URLSearchParams(window.location.search).get('post');
+    if (requestedPostId) {
+      const requestedPost = publishedPosts.find(post => post.id === requestedPostId);
+      if (requestedPost) {
+        loadPost(requestedPost);
+      } else {
+        setStatus(t('postNotFound'));
+      }
+    } else if (!localStorage.getItem('mizuki-editor-content')) {
+      newArticle(false);
+    }
+  } catch (error) {
+    console.error('Unable to load published posts', error);
+    setStatus(t('postLoadError'));
+  }
+}
+
+function loadPost(post) {
+  const savedDraft = localStorage.getItem(draftStorageKey(post.id));
+  replaceEditorContent(savedDraft || post.content, {
+    postId: post.id,
+    title: post.title,
+    githubEditUrl: post.githubEditUrl,
+    status: savedDraft ? `${t('draftRestored')}: ${post.title}` : post.title,
+  });
+  toggleModal('postModal', false);
+}
+
+function newArticle(showStatus = true) {
+  const today = new Date().toISOString().split('T')[0];
+  replaceEditorContent(`---\ntitle: "${t('newArticleTitle')}"\npublished: ${today}\ndescription: ""\ntags: []\ncategory: ""\ndraft: false\n---\n\n`, {
+    status: showStatus ? t('newArticleReady') : '',
+  });
+}
+
+$('#btnPosts').onclick = openPostPicker;
+$('#btnNew').onclick = () => newArticle(true);
+githubButton.onclick = () => {
+  if (activeGithubEditUrl) {window.open(activeGithubEditUrl, '_blank', 'noopener,noreferrer');}
+};
+$('#postClose').onclick = () => toggleModal('postModal', false);
+$('#postModal .modal-overlay').onclick = () => toggleModal('postModal', false);
+postSearch.oninput = e => renderPostList(e.target.value);
+
 // ========== Editor Core ==========
 function insertAtCursor(text) {
   editor.focus();
@@ -636,7 +755,8 @@ editor.addEventListener('input', () => {
   // Auto-save content
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    localStorage.setItem('mizuki-editor-content', editor.value);
+    saveDraft();
+    setStatus(activePostTitle ? `${t('draftSaved')}: ${activePostTitle}` : t('draftSaved'));
   }, 500);
 });
 
@@ -790,8 +910,13 @@ $$('.export-btn').forEach(btn => {
     const fmt = btn.dataset.format;
     let content, filename, mime;
     const raw = editor.value;
+    const baseFilename = (activePostId || activePostTitle || 'article')
+      .split('/')
+      .pop()
+      .replace(/\.(md|mdx)$/i, '')
+      .replace(/[^\p{L}\p{N}_-]+/gu, '-') || 'article';
     if (fmt === 'md') {
-      content = raw; filename = 'article.md'; mime = 'text/markdown';
+      content = raw; filename = `${baseFilename}.md`; mime = 'text/markdown';
     } else if (fmt === 'html') {
       let body = raw;
       if (body.startsWith('---')) {
@@ -800,7 +925,7 @@ $$('.export-btn').forEach(btn => {
       }
       const html = marked.parse(body);
       content = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Article</title><style>body{font-family:system-ui;max-width:800px;margin:2em auto;padding:0 1em;line-height:1.7;color:#222}code{background:#f4f4f4;padding:2px 6px;border-radius:4px}pre{background:#f4f4f4;padding:1em;border-radius:8px;overflow-x:auto}blockquote{border-left:3px solid #ddd;padding:.5em 1em;color:#666;margin:1em 0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px}th{background:#f0f0f0}</style></head><body>${html}</body></html>`;
-      filename = 'article.html'; mime = 'text/html';
+      filename = `${baseFilename}.html`; mime = 'text/html';
     } else {
       let txt = raw;
       if (txt.startsWith('---')) {
@@ -808,7 +933,7 @@ $$('.export-btn').forEach(btn => {
         if (end !== -1) {txt = txt.substring(end + 3).trim();}
       }
       content = txt.replace(/[#*`~>[\]()_|\\-]/g, '').replace(/\n{3,}/g, '\n\n');
-      filename = 'article.txt'; mime = 'text/plain';
+      filename = `${baseFilename}.txt`; mime = 'text/plain';
     }
     const blob = new Blob([content], { type: mime + ';charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -821,19 +946,17 @@ $$('.export-btn').forEach(btn => {
 
 // ========== Init ==========
 // Restore saved content
-const savedContent = localStorage.getItem('mizuki-editor-content');
+const savedContent = localStorage.getItem(draftStorageKey(null));
 if (savedContent) {
-  editor.value = savedContent;
-  updatePreview();
+  replaceEditorContent(savedContent, { status: t('draftRestored') });
 }
 
 $('#fm-published').value = new Date().toISOString().split('T')[0];
+loadPublishedPosts();
 
 // Save on page unload as safety net
 window.addEventListener('beforeunload', () => {
-  if (editor.value.trim()) {
-    localStorage.setItem('mizuki-editor-content', editor.value);
-  }
+  saveDraft();
 });
 
 })();

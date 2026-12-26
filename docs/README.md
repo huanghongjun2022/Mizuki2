@@ -16,6 +16,9 @@
   - 功能特性
   - 基础配置
   - 常见问题
+- **[PROJECT_GUIDE.zh-CN.md](./PROJECT_GUIDE.zh-CN.md)** - 整个项目的中文使用说明
+  - 本地开发、配置、写作和在线编辑
+  - 内容分离、构建、部署和故障排查
 - **[CONTENT_AUTHORING.md](./CONTENT_AUTHORING.md)** - English content authoring guide
 - **[CONTENT_AUTHORING.zh.md](./CONTENT_AUTHORING.zh.md)** - 简体中文内容编写指南
 - **[CONTENT_AUTHORING.ja.md](./CONTENT_AUTHORING.ja.md)** - 日本語コンテンツ執筆ガイド

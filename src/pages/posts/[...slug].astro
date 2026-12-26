@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import path from "node:path";
 import Comment from "@components/comment/index.astro";
 import {
+	EditPostLink,
 	LastModified,
 	PostMeta,
 	PostNavigation,
@@ -293,6 +294,9 @@ const jsonLd = {
 					id={entry.id}
 					showEncrypted={isEncrypted}
 				/>
+				<div class="mt-3 flex justify-end">
+					<EditPostLink postId={entry.id} />
+				</div>
 				{
 					(!coverSrc ||
 						(coverSrc &&
